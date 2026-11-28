@@ -1,0 +1,6 @@
+#!/bin/sh
+# Block commits that add a Tool Gateway kit URL.
+if git diff --cached -U0 | grep -E '^\+.*managed-tools/kits/[0-9a-f-]+/mcp'; then
+  echo "pre-commit: a kit URL is staged; is the kit-url filter set up?" >&2
+  exit 1
+fi

@@ -1,0 +1,11 @@
+# Repo git settings. Turn them on once per clone:
+#   git config --local include.path ../.gitconfig
+
+# Commits store TOOLS_MCP_URL_DEV_MODE="" while your working copy keeps the kit URL.
+[filter "kit-url"]
+	clean = sed -E 's|^(TOOLS_MCP_URL_DEV_MODE *= *).*|\\1\"\"|'
+	smudge = cat
+
+# Runs .githooks/pre-commit, which blocks any commit that adds a kit URL.
+[core]
+	hooksPath = .githooks

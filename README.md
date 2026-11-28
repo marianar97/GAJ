@@ -23,7 +23,12 @@ GAJ/
 
 ```bash
 uv sync
+git config --local include.path ../.gitconfig
 ```
+
+The second command turns on the repo's git settings in `.gitconfig`: commits store
+`TOOLS_MCP_URL_DEV_MODE=""` in `tools/mcp.py` while your copy keeps the kit URL, and
+`.githooks/pre-commit` blocks any commit that adds a kit URL.
 
 ## Evaluate
 
