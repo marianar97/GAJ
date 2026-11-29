@@ -24,7 +24,6 @@ from managed_deepagents import (
     HttpPostedMessage,
     channels,
 )
-from starlette.responses import Response
 
 # One conversation per phone number, so every text continues the same thread.
 SMS_THREADS = uuid.UUID("df731de1-d3f3-4bcc-8925-d579192d447a")
@@ -37,8 +36,11 @@ def _form(context: HttpChannelRequest) -> list[tuple[str, str]]:
     return parse_qsl(context.raw_body.decode(), keep_blank_values=True)
 
 
-def _no_reply() -> Response:
+def _no_reply():
     """Empty TwiML: Twilio sends nothing itself, and GAJ's answer comes from `post`."""
+    # Imported here: the deploy build loads channels before it installs project deps.
+    from starlette.responses import Response
+
     return Response("<Response/>", media_type="text/xml")
 
 
