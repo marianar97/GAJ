@@ -40,7 +40,9 @@ def verify(context: HttpChannelRequest) -> bool:
     msg_id, timestamp = headers.get("webhook-id", ""), headers.get("webhook-timestamp", "")
     if not timestamp.isdigit() or abs(time.time() - int(timestamp)) > TOLERANCE_SECONDS:
         return False
-    key = base64.b64decode(os.environ["PHOTON_WEBHOOK_SECRET"].removeprefix("whsec_"))
+    secret = os.environ["PHOTON_WEBHOOK_SECRET"].removeprefix("whsec_")
+    # Photon issues the secret without "=" padding, which b64decode requires.
+    key = base64.b64decode(secret + "=" * (-len(secret) % 4))
     signed = f"{msg_id}.{timestamp}.".encode() + context.raw_body
     expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
     # The header can carry several "v1,<sig>" entries while a secret rotates.
